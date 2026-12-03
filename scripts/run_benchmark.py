@@ -229,8 +229,8 @@ if __name__ == "__main__":
         "--eval-backend",
         type=str,
         default="sequential",
-        choices=["sequential", "ray"],
-        help="Evaluation backend, use ray for parallel evaluation",
+        choices=["sequential"],
+        help="Evaluation backend",
     )
     parser.add_argument(
         "--num-cpus",
@@ -243,7 +243,7 @@ if __name__ == "__main__":
         type=int,
         nargs="+",
         default=None,
-        help="List of gpu devices to use, only available in ray backends",
+        help="List of gpu devices to expose to evaluation workers",
     )
     parser.add_argument(
         "--num-workers",
@@ -276,7 +276,6 @@ if __name__ == "__main__":
         type=str,
         default="csv",
         choices=[
-            "dash",
             "csv",
         ],
         help="Presentation form of algorithm performance comparison results",

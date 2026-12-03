@@ -38,5 +38,4 @@ python -B -m experiments.run_suite --run-id phoconet_20261027 --execute
 ```powershell
 python -B -m pytest tests/test_phoconet.py tests/test_model_names.py tests/test_pipeline.py -q
 python -B scripts/validate_results.py --run-id phoconet_20261027 --profile formal
-python -B scripts/package_source.py --output output/PhoCoNet_source_20261027.zip
 ```

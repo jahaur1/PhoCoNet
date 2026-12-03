@@ -21,7 +21,7 @@ class ParallelBackend(metaclass=Singleton):
 
     def init(
         self,
-        backend: str = "ray",
+        backend: str = "sequential",
         n_workers: Optional[int] = None,
         n_cpus: Optional[int] = None,
         gpu_devices: Optional[List[int]] = None,
@@ -29,9 +29,6 @@ class ParallelBackend(metaclass=Singleton):
         max_tasks_per_child: Optional[int] = None,
         worker_initializers: Optional[Union[List[Callable], Callable]] = None,
     ):
-        if backend == "ray" and backend not in self.BACKEND_DICT:
-            from ts_benchmark.utils.parallel.ray_backend import RayBackend
-            self.BACKEND_DICT["ray"] = RayBackend
         if backend not in self.BACKEND_DICT:
             raise ValueError(f"Unknown backend name {backend}")
         if self.backend is not None:

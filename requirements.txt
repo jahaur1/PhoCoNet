@@ -6,8 +6,5 @@ scikit-learn
 scipy
 shap>=0.44,<0.50
 torch
-dash
-dash-bootstrap-components
-ray
 reformer-pytorch
 pytest
