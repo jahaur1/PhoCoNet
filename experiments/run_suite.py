@@ -33,11 +33,11 @@ def write_json(path, value):
 
 def source_files():
     files = []
-    for directory in ("ts_benchmark", "scripts", "config", "experiment_records"):
+    for directory in ("ts_benchmark", "scripts", "config"):
         files.extend(p for p in (ROOT / directory).rglob("*") if p.is_file() and "__pycache__" not in p.parts and "synchronous_soft_sensor" not in p.parts and p.name not in {"q_only.csv", "q_only_summary.csv"} and p.suffix in {".py", ".json", ".md", ".csv", ".sh", ".ps1"})
     files.extend(ROOT / "experiments" / name for name in ("__init__.py", "config.py", "data_utils.py", "paths.py", "preflight.py", "run_main.py", "run_sensor_noise.py", "run_history_tp_missingness.py", "run_shap.py", "run_suite.py"))
     files.extend(ROOT / "tests" / name for name in ("test_phoconet.py", "test_model_names.py", "test_pipeline.py"))
-    files.extend(ROOT / name for name in ("README.md", "EXPERIMENTS.md", "LICENSE", ".gitignore", "requirements.txt", "Run_PhoCoNet.py", "Run_All_PhoCoNet.ps1"))
+    files.extend(ROOT / name for name in ("README.md", "LICENSE", ".gitignore", "requirements.txt", "Run_PhoCoNet.py", "Run_All_PhoCoNet.ps1"))
     files = [p for p in files if p.is_file()]
     return sorted(set(files))
 
